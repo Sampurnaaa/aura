@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura — Your Life Companion</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --sage: #C8D5B9;
+      --soft-lavender: #E8D5E8;
+      --warm-cream: #FFF8F0;
+      --soft-terracotta: #E8B4A0;
+      --deep-plum: #7D5E7F;
+      --soft-gray: #B8B8B8;
+      --text-primary: #2C2C2C;
+      --text-secondary: #6B6B6B;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--warm-cream) 0%, #FAF0E6 100%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--soft-lavender) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+      opacity: 0.3;
+      z-index: 0;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--deep-plum);
+      margin-bottom: 20px;
+    }
+    
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 30px;
+      color: var(--text-primary);
+    }
+    
+    .hero h1 strong {
+      font-weight: 500;
+      color: var(--deep-plum);
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--deep-plum) 0%, #9B7FA0 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(125, 94, 127, 0.3);
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: var(--deep-plum);
+      border: 2px solid var(--deep-plum);
+    }
+    
+    .btn-secondary:hover {
+      background: var(--deep-plum);
+      color: white;
+    }
+    
+    /* Features */
+    .features {
+      padding: 100px 20px;
+      background: white;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 60px;
+      color: var(--deep-plum);
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+    
+    .feature-card {
+      background: var(--warm-cream);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      font-weight: 500;
+      color: var(--deep-plum);
+    }
+    
+    .feature-card p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    
+    /* Emotional Check-in */
+    .check-in-section {
+      padding: 100px 20px;
+      background: linear-gradient(135deg, var(--sage) 0%, #D4E4C8 100%);
+    }
+    
+    .check-in-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 50px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+    
+    .mood-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .mood-btn {
+      padding: 20px;
+      border: 2px solid var(--soft-gray);
+      background: white;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    
+    .mood-btn:hover, .mood-btn.selected {
+      border-color: var(--deep-plum);
+      background: var(--soft-lavender);
+      color: var(--deep-plum);
+      transform: scale(1.05);
+    }
+    
+    .mood-emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+    
+    /* Ground Me Button */
+    .ground-me-section {
+      padding: 100px 20px;
+      background: var(--warm-cream);
+      text-align: center;
+    }
+    
+    .ground-me-btn {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--soft-terracotta) 0%, #F0C4B4 100%);
+      border: none;
+      font-size: 1.3rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 40px rgba(232, 180, 160, 0.4);
+      font-weight: 500;
+      margin-top: 40px;
+    }
+    
+    .ground-me-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 50px rgba(232, 180, 160, 0.6);
+    }
+    
+    .ground-me-btn:active {
+      animation: pulse 0.6s ease-in-out;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(0.95); }
+    }
+    
+    .breathing-exercise {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 40px;
+      background: white;
+      border-radius: 20px;
+      display: none;
+    }
+    
+    .breathing-exercise.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .breath-circle {
+      width: 150px;
+      height: 150px;
+      margin: 30px auto;
+      border-radius: 50%;
+      background: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: white;
+      font-weight: 500;
+    }
+    
+    .breath-circle.inhale {
+      animation: grow 4s ease-in-out infinite;
+    }
+    
+    @keyframes grow {
+      0%, 100% { transform: scale(1); background: var(--sage); }
+      50% { transform: scale(1.5); background: var(--deep-plum); }
+    }
+    
+    /* AI Companion */
+    .ai-companion {
+      padding: 100px 20px;
+      background: white;
+    }
+    
+    .chat-container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--warm-cream);
+      border-radius: 30px;
+      padding: 30px;
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 20px;
+      padding: 20px;
+    }
+    
+    .message {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 15px;
+      animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .message.user {
+      flex-direction: row-reverse;
+    }
+    
+    .message-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--deep-plum);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    
+    .message.user .message-avatar {
+      background: var(--sage);
+    }
+    
+    .message-content {
+      max-width: 70%;
+      padding: 15px 20px;
+      border-radius: 20px;
+      background: white;
+      line-height: 1.6;
+    }
+    
+    .message.user .message-content {
+      background: var(--soft-lavender);
+    }
+    
+    .chat-input-area {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .chat-input {
+      flex: 1;
+      padding: 15px 20px;
+      border: 2px solid var(--soft-gray);
+      border-radius: 25px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    
+    .chat-input:focus {
+      border-color: var(--deep-plum);
+    }
+    
+    .send-btn {
+      padding: 15px 30px;
+      background: var(--deep-plum);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .send-btn:hover {
+      background: #9B7FA0;
+      transform: translateY(-2px);
+    }
+    
+    /* Pricing */
+    .pricing {
+      padding: 100px 20px;
+      background: linear-gradient(135deg, var(--soft-lavender) 0%, #F0E5F0 100%);
+    }
+    
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .pricing-card {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 30px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(125, 94, 127, 0.2);
+    }
+    
+    .pricing-card.featured {
+      border: 3px solid var(--deep-plum);
+      transform: scale(1.05);
+    }
+    
+    .pricing-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--deep-plum);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    
+    .pricing-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: var(--deep-plum);
+    }
+    
+    .price {
+      font-size: 3rem;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+    
+    .price-period {
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+    
+    .features-list {
+      text-align: left;
+      margin-bottom: 30px;
+    }
+    
+    .features-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+      color: var(--text-secondary);
+    }
+    
+    .features-list li:last-child {
+      border-bottom: none;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--deep-plum);
+      color: white;
+      padding: 60px 20px 30px;
+      text-align: center;
+    }
+    
+    footer p {
+      opacity: 0.8;
+      margin-top: 20px;
+    }
+    
+    /* Loading spinner */
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid var(--deep-plum);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      margin-left: 10px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .check-in-box {
+        padding: 30px;
+      }
+      
+      .chat-container {
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="logo">Aura</div>
+      <h1>A life companion for women building<br>a <strong>beautiful, healthy, adventurous life</strong><br>on their own terms</h1>
+      <p>Freedom without chaos. Wellness without rigidity. Growth without burnout.</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary" onclick="scrollToSection('check-in')">Start Your Day</button>
+        <button class="btn btn-secondary" onclick="scrollToSection('ai-companion')">Meet Your Companion</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">How Aura Supports You</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌸</div>
+          <h3>Emotional Compass</h3>
+          <p>Start each day by checking in with yourself. We adapt to how you're feeling — not how you "should" be.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌿</div>
+          <h3>Soft Routines</h3>
+          <p>Flexible wellness flows that adapt to your energy. No rigid schedules. No guilt. Just gentle support.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>Adventure Layer</h3>
+          <p>Tiny spontaneous experiences. Café suggestions. Solo dates. Weekend escapes. Main character moments.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💫</div>
+          <h3>Wellness Without Shame</h3>
+          <p>Track sleep, movement, cycles — without punishment language. You're not failing. You're human.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧘‍♀️</div>
+          <h3>Ground Me Button</h3>
+          <p>One-click nervous system regulation. Breathing. Journaling. Calm. When you need it most.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💭</div>
+          <h3>AI Companion</h3>
+          <p>An emotionally intelligent life mirror. Notices patterns. Responds with wisdom. Never judges.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emotional Check-in -->
+  <section id="check-in" class="check-in-section">
+    <div class="container">
+      <h2 class="section-title">How Are You Feeling Today?</h2>
+      <div class="check-in-box">
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px;">
+          Choose what resonates right now. There's no wrong answer.
+        </p>
+        <div class="mood-options">
+          <button class="mood-btn" onclick="selectMood(this, 'energized')">
+            <span class="mood-emoji">⚡</span>
+            Energized
+          </button>
+          <button class="mood-btn" onclick="selectMood(this, 'calm')">
+            <span class="mood-emoji">🌊</span>
+            Calm
+          </button>
+          <button class="mood-btn" onclick="selectMood(this, 'tired')">
+            <span class="mood-emoji">😴</span>
+            Tired
+          </button>
+          <button class="mood-btn" onclick="selectMood(this, 'overwhelmed')">
+            <span class="mood-emoji">🌀</span>
+            Overwhelmed
+          </button>
+          <button class="mood-btn" onclick="selectMood(this, 'anxious')">
+            <span class="mood-emoji">💭</span>
+            Anxious
+          </button>
+          <button class="mood-btn" onclick="selectMood(this, 'joyful')">
+            <span class="mood-emoji">✨</span>
+            Joyful
+          </button>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 30px;" onclick="showRecommendation()">
+          Show Me My Day
+        </button>
+        <div id="recommendation" style="margin-top: 30px; display: none; padding: 20px; background: var(--warm-cream); border-radius: 15px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ground Me -->
+  <section id="ground-me" class="ground-me-section">
+    <div class="container">
+      <h2 class="section-title">Need To Ground Yourself?</h2>
+      <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+        Press this button whenever you feel scattered, anxious, or overwhelmed.<br>We'll guide you back to yourself.
+      </p>
+      <button class="ground-me-btn" onclick="startGrounding()">
+        Ground Me
+      </button>
+      <div id="breathing-exercise" class="breathing-exercise">
+        <h3 style="text-align: center; color: var(--deep-plum); margin-bottom: 20px;">Box Breathing</h3>
+        <div class="breath-circle inhale" id="breathCircle">
+          <span id="breathText">Breathe</span>
+        </div>
+        <p style="text-align: center; color: var(--text-secondary);">
+          Follow the circle. Inhale for 4, hold for 4, exhale for 4, hold for 4.
+        </p>
+        <button class="btn btn-secondary" style="margin: 20px auto; display: block;" onclick="stopGrounding()">
+          I Feel Better
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Companion -->
+  <section id="ai-companion" class="ai-companion">
+    <div class="container">
+      <h2 class="section-title">Your AI Life Companion</h2>
+      <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px;">
+        Share what's on your mind. Your companion listens without judgment and responds with wisdom.
+      </p>
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="message">
+            <div class="message-avatar">A</div>
+            <div class="message-content">
+              Hi love. I'm here for you. How are you feeling today? What's on your mind?
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input 
+            type="text" 
+            class="chat-input" 
+            id="chatInput" 
+            placeholder="Type your thoughts here..."
+            onkeypress="if(event.key === 'Enter') sendMessage()"
+          />
+          <button class="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <h2 class="section-title">Choose Your Path</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Free</h3>
+          <div class="price">₹0</div>
+          <div class="price-period">forever</div>
+          <ul class="features-list">
+            <li>✓ Daily emotional check-in</li>
+            <li>✓ Basic wellness tracking</li>
+            <li>✓ Flexible routines</li>
+            <li>✓ Ground Me button</li>
+            <li>✓ Journaling prompts</li>
+          </ul>
+          <button class="btn btn-secondary" style="width: 100%;">Start Free</button>
+        </div>
+        
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <h3>Aura Plus</h3>
+          <div class="price">₹699</div>
+          <div class="price-period">per month</div>
+          <ul class="features-list">
+            <li>✓ Everything in Free</li>
+            <li>✓ <strong>AI Life Companion (unlimited)</strong></li>
+            <li>✓ Advanced personalization</li>
+            <li>✓ Curated adventure experiences</li>
+            <li>✓ Deeper wellness analytics</li>
+            <li>✓ Women-only circles</li>
+            <li>✓ City meetup access</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;">Start 7-Day Trial</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="logo">Aura</div>
+      <p>Built with love for women building beautiful lives.</p>
+      <p style="margin-top: 40px; font-size: 0.9rem;">© 2026 Aura. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Emotional Check-in
+    let selectedMood = null;
+    
+    function selectMood(button, mood) {
+      document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
+      button.classList.add('selected');
+      selectedMood = mood;
+    }
+    
+    function showRecommendation() {
+      if (!selectedMood) {
+        alert('Please select how you\'re feeling first 💜');
+        return;
+      }
+      
+      const recommendations = {
+        energized: {
+          title: "Channel That Energy ⚡",
+          text: "You're feeling powerful today. Perfect time for that ambitious project, a challenging workout, or finally having that conversation. Your body and mind are ready."
+        },
+        calm: {
+          title: "Savor This Peace 🌊",
+          text: "What a gift. Use this calm to journal, read that book you've been meaning to, or simply sit with a good cup of tea. This is your reset moment."
+        },
+        tired: {
+          title: "Rest Without Guilt 😴",
+          text: "Your body is asking for softness. Light movement if it feels good, hydration, early bedtime. No productivity guilt today. Rest is growth."
+        },
+        overwhelmed: {
+          title: "Ground First, Act Second 🌀",
+          text: "Let's slow down. Try our Ground Me button below. Then: one thing at a time. Not the whole list. Just one thing. You're not behind."
+        },
+        anxious: {
+          title: "You're Safe Right Now 💭",
+          text: "Anxiety is your nervous system protecting you. But you're safe. Breathe. Move your body. Talk to your AI companion. You don't have to carry this alone."
+        },
+        joyful: {
+          title: "Celebrate This ✨",
+          text: "Don't minimize it. This is real. Share it with someone. Do something spontaneous. Let yourself fully feel this. You deserve joy."
+        }
+      };
+      
+      const rec = recommendations[selectedMood];
+      const recDiv = document.getElementById('recommendation');
+      recDiv.innerHTML = `
+        <h3 style="color: var(--deep-plum); margin-bottom: 15px;">${rec.title}</h3>
+        <p style="color: var(--text-secondary); line-height: 1.8;">${rec.text}</p>
+      `;
+      recDiv.style.display = 'block';
+    }
+    
+    // Grounding Exercise
+    function startGrounding() {
+      document.getElementById('breathing-exercise').classList.add('active');
+      document.querySelector('.ground-me-btn').style.display = 'none';
+    }
+    
+    function stopGrounding() {
+      document.getElementById('breathing-exercise').classList.remove('active');
+      document.querySelector('.ground-me-btn').style.display = 'block';
+    }
+    
+    // AI Companion Chat
+    async function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      
+      if (!message) return;
+      
+      // Add user message
+      addMessage(message, 'user');
+      input.value = '';
+      
+      // Show loading
+      const loadingId = addMessage('Thinking...', 'ai', true);
+      
+      try {
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': 'YOUR_API_KEY', // Replace with actual key on deployment
+            'anthropic-version': '2023-06-01'
+          },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 500,
+            system: `You are Aura, an emotionally intelligent AI companion for women aged 22-34. Your role is to be:
+            - Warm, empathetic, and non-judgmental
+            - Supportive without being pushy
+            - Honest and grounded
+            - Feminine but not infantilizing
+            - Use language like "love", "you're not alone", "this makes sense"
+            - Never use corporate wellness language or toxic positivity
+            - Notice patterns gently
+            - Validate feelings first, then offer perspective if appropriate
+            Keep responses under 100 words. Be conversational and intimate.`,
+            messages: [{
+              role: 'user',
+              content: message
+            }]
+          })
+        });
+        
+        const data = await response.json();
+        
+        // Remove loading message
+        document.getElementById(loadingId).remove();
+        
+        // Add AI response
+        if (data.content && data.content[0]) {
+          addMessage(data.content[0].text, 'ai');
+        } else {
+          addMessage("I'm here with you. Could you tell me more about what you're feeling?", 'ai');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        document.getElementById(loadingId).remove();
+        addMessage("I'm having trouble connecting right now. But I'm still here for you. Try again in a moment? 💜", 'ai');
+      }
+    }
+    
+    function addMessage(text, sender, isLoading = false) {
+      const messagesDiv = document.getElementById('chatMessages');
+      const messageId = 'msg-' + Date.now();
+      
+      const messageHTML = `
+        <div class="message ${sender}" id="${messageId}">
+          <div class="message-avatar">${sender === 'user' ? 'Y' : 'A'}</div>
+          <div class="message-content">
+            ${text}${isLoading ? '<span class="spinner"></span>' : ''}
+          </div>
+        </div>
+      `;
+      
+      messagesDiv.insertAdjacentHTML('beforeend', messageHTML);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      
+      return messageId;
+    }
+    
+    // Smooth scroll
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
